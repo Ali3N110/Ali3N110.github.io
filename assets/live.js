@@ -1,6 +1,6 @@
 // Refreshes the answers on the page from the data files of each dashboard (same origin, no keys).
 // If a file cannot be read, the text written at build time stays, with its own date.
-import { PROJECTS, lastRun, l1States, day, stamp } from './projects.js';
+import { PROJECTS, lastRun, monitor, day, stamp } from './projects.js';
 
 const cache = new Map();
 const read = (repo, file) => {
@@ -39,22 +39,17 @@ async function refresh(p) {
   } catch (e) { console.warn(p.repo, e.message); }
 }
 
-async function refreshGrid() {
-  const fig = document.getElementById('l1');
+async function refreshPanel() {
+  const fig = document.getElementById('monitor');
   try {
-    const g = l1States(await read('avalanche-l1-dashboard', 'summary'));
-    put(fig, 'total', String(g.total));
-    put(fig, 'used', String(g.used));
-    put(fig, 'through', day(g.through));
-    const kinds = g.states.flatMap(s => Array(s.n).fill(s.k));
-    const box = fig.querySelector('.cells');
-    if ([...box.children].map(c => c.className).join() !== kinds.join()) {
-      box.replaceChildren(...kinds.map(k => Object.assign(document.createElement('i'), { className: k })));
-    }
-    for (const s of g.states) put(fig, 'n-' + s.k, String(s.n));
-  } catch (e) { console.warn('l1 grid', e.message); }
+    const d = monitor(await Promise.all(['kpis', 'meta', 'cchain'].map(f => read('avalanche-monitor', f))));
+    for (const key of ['tx', 'change', 'before', 'from', 'through']) put(fig, key, d[key]);
+    put(fig, 'tx2', d.tx);
+    fig.querySelector('svg').innerHTML = d.bars;
+    d.stats.forEach((s, i) => { put(fig, 'v' + i, s.value); put(fig, 'c' + i, s.change); });
+  } catch (e) { console.warn('panel', e.message); }
 }
 
 // Off GitHub Pages (a local file, a fork) the data files are not there, so keep the built text.
-refreshGrid();
+refreshPanel();
 PROJECTS.forEach(refresh);

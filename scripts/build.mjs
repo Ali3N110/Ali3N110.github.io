@@ -3,7 +3,7 @@
 // Any missing file or field stops the build, so the page is never written with a hole in it.
 import { writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { GROUPS, PROJECTS, lastRun, l1States, day, stamp } from '../assets/projects.js';
+import { GROUPS, PROJECTS, lastRun, monitor, day, stamp } from '../assets/projects.js';
 import { FACTS, ROLES, LISTS, DUNE } from '../assets/profile.js';
 
 const SITE = 'https://ali3n110.github.io/';
@@ -25,7 +25,7 @@ const data = await Promise.all(PROJECTS.map(async p => {
   }
   return { ...p, a: p.answer(await Promise.all(p.files.map(f => read(p.repo, f)))), run: await lastRun(p, read) };
 }));
-const grid = l1States(await read('avalanche-l1-dashboard', 'summary'));
+const top = monitor(await Promise.all(['kpis', 'meta', 'cchain'].map(f => read('avalanche-monitor', f))));
 
 const code = p => `https://github.com/Ali3N110/${p.repo}`;
 
@@ -110,14 +110,17 @@ const html = `<!DOCTYPE html>
       <p class="sub">I am Ali3N, an onchain data analyst with more than five years in DeFi and over 700 dashboards behind me. I currently work with <a href="https://www.team1.network/">Team1</a>, the global Avalanche community, as an ecosystem analyst.</p>
       <p class="actions"><a class="btn" href="#work">See recent work</a><a class="btn quiet" href="https://x.com/0x_Ali3N">Follow on X</a></p>
     </div>
-    <figure id="l1">
+    <figure id="monitor">
       <figcaption>
-        <p class="q">Of all the L1s launched on Avalanche, how many are used?</p>
-        <p class="big">At least <b data-f="used">${grid.used}</b> of <span data-f="total">${grid.total}</span></p>
+        <p class="q">How is Avalanche doing today?</p>
+        <p class="big"><span data-f="tx">${top.tx}</span> transactions a day</p>
+        <p class="q">C-Chain average over 30 days, <span data-f="change">${top.change}</span> on the 30 days before</p>
       </figcaption>
-      <div class="cells" aria-hidden="true">${grid.states.map(s => `<i class="${s.k}"></i>`.repeat(s.n)).join('')}</div>
-      <ul class="key">${grid.states.map(s => `<li><i class="${s.k}" aria-hidden="true"></i>${esc(s.label)} <b data-f="n-${s.k}">${s.n}</b></li>`).join('')}</ul>
-      <p class="src">One square per L1, 30 days through <span data-f="through">${day(grid.through)}</span>. <a href="/avalanche-l1-dashboard/">Open this dashboard</a></p>
+      <svg viewBox="0 0 480 120" preserveAspectRatio="none" aria-hidden="true">${top.bars}</svg>
+      <p class="axis"><span data-f="from">${top.from}</span><span data-f="through">${top.through}</span></p>
+      <ul class="key"><li><i class="b" aria-hidden="true"></i>30 days before <b data-f="before">${top.before}</b></li><li><i class="n" aria-hidden="true"></i>Last 30 days <b data-f="tx2">${top.tx}</b></li></ul>
+      <dl>${top.stats.map((s, i) => `<div><dt>${esc(s.label)}</dt><dd><b data-f="v${i}">${s.value}</b> <span data-f="c${i}">${s.change}</span></dd></div>`).join('')}</dl>
+      <p class="src">Changes are against 30 days earlier. <a href="/avalanche-monitor/">Open Avalanche Monitor</a></p>
     </figure>
   </section>
 

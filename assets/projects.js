@@ -187,17 +187,31 @@ export function stamp(iso) {
   return `${day(iso)}, ${iso.slice(11, 16)}`;
 }
 
-// The L1 grid: each L1 is in exactly one state.
-export function l1States(s) {
-  const f = s.funnel;
-  const out = [
-    { k: 'used', n: f.with_users, label: `${s.threshold}+ senders a day` },
-    { k: 'some', n: f.with_tx - f.with_users, label: 'Some transactions' },
-    { k: 'dark', n: f.no_data, label: 'No public data' },
-    { k: 'zero', n: f.confirmed_zero, label: 'Validators, no transactions' },
-    { k: 'none', n: f.l1s - f.with_validators, label: 'No active validator' },
-  ];
-  const sum = out.reduce((a, x) => a + x.n, 0);
-  if (sum !== f.l1s || out.some(x => !(x.n >= 0))) throw new Error('L1 states do not add up');
-  return { total: f.l1s, used: f.with_users, through: s.last_complete_day, states: out };
+// The panel at the top: Avalanche Monitor, 60 daily bars and four figures.
+// It throws when the bars and the published averages disagree, so the two can never tell different stories.
+export function monitor([k, m, c]) {
+  const end = c.dates.indexOf(m.last_complete_day) + 1;
+  const dates = c.dates.slice(end - 60, end), tx = c.tx.slice(end - 60, end);
+  if (end < 60 || tx.length !== 60 || tx.some(v => !(v > 0))) throw new Error('missing days');
+  if (Date.parse(dates[59]) - Date.parse(dates[0]) !== 59 * 864e5) throw new Error('gap in the days');
+  const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const before = mean(tx.slice(0, 30)), now = mean(tx.slice(30));
+  const t = k.tx_30d_avg;
+  if (Math.abs(now / t.value - 1) > .005 || Math.abs(before / t.prev - 1) > .005) throw new Error('bars do not match the average');
+  const top = Math.max(...tx);
+  const stat = (label, x, unit = '') => ({ label, value: unit + num(x.value), change: change(x.change_pct) });
+  return {
+    tx: num(t.value), change: change(t.change_pct), before: num(t.prev),
+    from: day(dates[0], false), through: day(dates[59]),
+    bars: tx.map((v, i) => {
+      const h = +(v / top * 120).toFixed(1);
+      return `<rect class="${i < 30 ? 'b' : 'n'}" x="${i * 8 + 1}" y="${+(120 - h).toFixed(1)}" width="6" height="${h}"/>`;
+    }).join(''),
+    stats: [
+      stat('AVAX burned, 30 days', k.burn_30d),
+      stat('AVAX staked', k.stake),
+      stat('DeFi TVL', k.tvl, '$'),
+      stat('Stablecoin supply', k.stables, '$'),
+    ],
+  };
 }

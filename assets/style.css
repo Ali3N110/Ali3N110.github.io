@@ -3,9 +3,9 @@
 :root {
   --bg: #f7f4f4; --raised: #fff; --text: #1a1517; --second: #4d4649; --muted: #6b6366;
   --line: rgba(26, 21, 23, .12); --accent: #c42f31; --btn: #1a1517; --btn-text: #fff;
-  /* The L1 panel is dark in both themes, like the dashboards */
+  /* The top panel is dark in both themes, like the dashboards */
   --panel: #161418; --p-text: #efeced; --p-second: #b3acb0; --p-line: rgba(255, 255, 255, .1);
-  --used: #e84142; --some: #8f3a3f; --zero: #6d666a; --none: #2e2a31;
+  --used: #e84142; --before: #5f575f;
   --ease: cubic-bezier(.2, 0, 0, 1);
 }
 @media (prefers-color-scheme: dark) {
@@ -45,20 +45,20 @@ h1 { font-size: clamp(34px, 4.3vw, 54px); line-height: 1.08; letter-spacing: -.0
 .btn.quiet { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
 .btn.quiet:hover { background: var(--raised); opacity: 1; }
 
-#l1 { background: var(--panel); color: var(--p-text); border-radius: 16px; padding: 28px; }
-#l1 .q { color: var(--p-second); font-size: 16px; }
-#l1 .big { font-size: 40px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; margin-top: 4px; font-variant-numeric: tabular-nums; }
-#l1 .big b { font-weight: 600; color: #ff5a58; }
-.cells { display: grid; grid-template-columns: repeat(25, 1fr); gap: 4px; margin-top: 24px; min-height: 0; }
-#l1 i { display: block; aspect-ratio: 1; border-radius: 3px; }
-i.used { background: var(--used); }
-i.some { background: var(--some); }
-i.dark { background: repeating-linear-gradient(135deg, #6d666a 0 1.5px, #221f25 1.5px 4px); }
-i.zero { box-shadow: inset 0 0 0 1.5px var(--zero); }
-i.none { background: var(--none); }
-.key { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 20px; font-size: 14px; color: var(--p-second); }
+#monitor { background: var(--panel); color: var(--p-text); border-radius: 16px; padding: 28px; }
+#monitor .q { color: var(--p-second); font-size: 16px; }
+#monitor .big { font-size: 38px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; margin-block: 4px; font-variant-numeric: tabular-nums; }
+#monitor svg { display: block; width: 100%; height: 132px; margin-top: 24px; }
+rect.n, .key i.n { fill: var(--used); background: var(--used); }
+rect.b, .key i.b { fill: var(--before); background: var(--before); }
+.axis { display: flex; justify-content: space-between; border-top: 1px solid var(--p-line); padding-top: 8px; font-size: 14px; color: var(--p-second); }
+#monitor dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; border-top: 1px solid var(--p-line); margin-top: 20px; padding-top: 20px; }
+#monitor dt { font-size: 14px; font-weight: 400; color: var(--p-second); margin: 0; }
+#monitor dd { font-size: 14px; color: var(--p-second); font-variant-numeric: tabular-nums; margin-top: 0; }
+#monitor dd b { font-size: 21px; font-weight: 600; color: var(--p-text); margin-right: 4px; }
+.key { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; font-size: 14px; color: var(--p-second); }
 .key li { display: flex; align-items: center; gap: 8px; }
-.key i { width: 12px; flex: none; }
+.key i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
 .key b { font-weight: 500; color: var(--p-text); font-variant-numeric: tabular-nums; }
 .src { font-size: 14px; color: var(--p-second); border-top: 1px solid var(--p-line); margin-top: 20px; padding-top: 16px; }
 .src a { color: var(--p-text); }
@@ -153,10 +153,10 @@ footer { border-top: 1px solid var(--line); padding-block: 24px 48px; font-size:
   .top { height: 64px; }
   .top nav { gap: 14px; font-size: 15px; }
   .sub, .contact > p { font-size: 17px; }
-  #l1 { padding: 20px; }
-  #l1 .big { font-size: 32px; }
-  .cells { gap: 3px; }
-  #l1 .cells i { border-radius: 2px; }
+  #monitor { padding: 20px; }
+  #monitor .big { font-size: 27px; }
+  #monitor svg { height: 104px; }
+  #monitor dl { gap: 16px; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .lead h4 { font-size: 25px; }
   .lead .answer { font-size: 19px; }
