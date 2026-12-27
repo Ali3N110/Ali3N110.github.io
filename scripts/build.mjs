@@ -78,7 +78,7 @@ const html = `<!DOCTYPE html>
 <meta property="og:url" content="${SITE}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}assets/og.png?v=3">
+<meta property="og:image" content="${SITE}assets/og.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ali3N, onchain data analyst for Avalanche and DeFi">
