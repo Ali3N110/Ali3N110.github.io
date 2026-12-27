@@ -57,7 +57,7 @@ const row = p => `
 // A content hash in the address, so a browser never pairs a new page with an old cached file.
 const asset = f => `assets/${f}?v=${createHash('sha256').update(readFileSync(new URL(`assets/${f}`, ROOT), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8)}`;
 const title = 'Ali3N: onchain data analyst, Avalanche and DeFi';
-const description = 'Onchain data analyst with 5+ years in DeFi and hundreds of dashboards shipped. Ranked #1 among Avalanche ambassadors in Flipside\'s analyst program.';
+const description = 'Onchain data analyst with 5+ years in DeFi and 700+ dashboards shipped. Ranked #1 among Avalanche ambassadors in Flipside\'s analyst program.';
 const ld = {
   '@context': 'https://schema.org', '@type': 'ProfilePage', url: SITE,
   mainEntity: { '@type': 'Person', name: 'Ali3N', url: SITE, jobTitle: 'Onchain data analyst', memberOf: { '@type': 'Organization', name: 'Avalanche Team1', url: 'https://www.team1.network/' }, sameAs: ['https://x.com/0x_Ali3N', 'https://github.com/Ali3N110', DUNE.url] },
@@ -78,7 +78,7 @@ const html = `<!DOCTYPE html>
 <meta property="og:url" content="${SITE}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}assets/og.png?v=2">
+<meta property="og:image" content="${SITE}assets/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ali3N, onchain data analyst for Avalanche and DeFi">
@@ -107,7 +107,7 @@ const html = `<!DOCTYPE html>
   <section class="hero wrap">
     <div class="intro">
       <h1>I turn onchain data into answers that protocol teams can act on</h1>
-      <p class="sub">I am Ali3N, an onchain data analyst with more than five years in DeFi and hundreds of dashboards behind me. I currently work with <a href="https://www.team1.network/">Team1</a>, the global Avalanche community, as an ecosystem analyst.</p>
+      <p class="sub">I am Ali3N, an onchain data analyst with more than five years in DeFi and over 700 dashboards behind me. I currently work with <a href="https://www.team1.network/">Team1</a>, the global Avalanche community, as an ecosystem analyst.</p>
       <p class="actions"><a class="btn" href="#work">See recent work</a><a class="btn quiet" href="https://x.com/0x_Ali3N">Follow on X</a></p>
     </div>
     <figure id="l1">

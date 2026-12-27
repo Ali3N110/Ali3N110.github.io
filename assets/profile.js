@@ -1,9 +1,10 @@
 // Career facts shown on the page. Source: Ali3N's resume, December 2026.
+// The 700+ total is Ali3N's own count across Flipside, Dune, MetricsDAO and other platforms.
 // The Dune counts were read from the public profile on 27 December 2026.
 
 export const FACTS = [
   ['5+', 'years in onchain data'],
-  ['200+', 'dashboards for clients'],
+  ['700+', 'dashboards shipped'],
   ['30+', 'protocols and ecosystems'],
   ['#1', 'Avalanche ambassador on Flipside'],
 ];
