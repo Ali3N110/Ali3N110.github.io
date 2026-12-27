@@ -2,10 +2,10 @@
 // The Dune counts were read from the public profile on 27 December 2026.
 
 export const FACTS = [
-  ['5+ years', 'turning onchain activity into decisions for protocol teams'],
-  ['Hundreds', 'of dashboards shipped on Flipside, Dune and Snowflake'],
-  ['30+', 'DeFi protocols and L1/L2 ecosystems analyzed'],
-  ['Ranked #1', "among Avalanche ambassadors in Flipside's analyst program"],
+  ['5+', 'years in onchain data'],
+  ['200+', 'dashboards for clients'],
+  ['30+', 'protocols and ecosystems'],
+  ['#1', 'Avalanche ambassador on Flipside'],
 ];
 
 export const ROLES = [

@@ -1,7 +1,8 @@
 // Writes index.html and sitemap.xml from assets/projects.js and the live data files.
 // Usage: node scripts/build.mjs   (Node 20+, no packages)
 // Any missing file or field stops the build, so the page is never written with a hole in it.
-import { writeFileSync, existsSync } from 'node:fs';
+import { writeFileSync, existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { GROUPS, PROJECTS, lastRun, l1States, day, stamp } from '../assets/projects.js';
 import { FACTS, ROLES, LISTS, DUNE } from '../assets/profile.js';
 
@@ -53,6 +54,8 @@ const group = g => `
 const row = p => `
           <tr id="run-${p.repo}" data-state="${p.run.ok ? 'ok' : 'warn'}"><th scope="row"><a href="/${p.repo}/">${esc(p.name)}</a></th><td data-f="through">${day(p.a.through)}</td><td class="at" data-f="at">${stamp(p.run.at)}</td><td class="result"><span data-f="result">${p.run.ok ? 'Passed' : 'Showing last good data'}</span></td></tr>`;
 
+// A content hash in the address, so a browser never pairs a new page with an old cached file.
+const asset = f => `assets/${f}?v=${createHash('sha256').update(readFileSync(new URL(`assets/${f}`, ROOT), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8)}`;
 const title = 'Ali3N: onchain data analyst, Avalanche and DeFi';
 const description = 'Onchain data analyst with 5+ years in DeFi and hundreds of dashboards shipped. Ranked #1 among Avalanche ambassadors in Flipside\'s analyst program.';
 const ld = {
@@ -83,9 +86,10 @@ const html = `<!DOCTYPE html>
 <meta name="twitter:creator" content="@0x_Ali3N">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="${asset('style.css')}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<script type="module" src="assets/live.js"></script>
+<script type="importmap">{"imports":{"./assets/projects.js":"./${asset('projects.js')}"}}</script>
+<script type="module" src="${asset('live.js')}"></script>
 </head>
 <body>
 <!-- Written by scripts/build.mjs. Edit assets/projects.js or the script, not this file. -->
@@ -124,7 +128,7 @@ const html = `<!DOCTYPE html>
   <section class="work wrap" id="work">
     <div class="head">
       <h2>Recent work, running live</h2>
-      <p>A selection of my newest dashboards. Each one answers one question, runs on its own data pipeline and is refreshed daily. The answers are read live. The screenshots are from 27 December 2026.</p>
+      <p>A selection of my newest dashboards, refreshed daily. The answers are live, the screenshots are from 27 December 2026.</p>
     </div>${GROUPS.map(group).join('')}
     <section class="earlier" aria-labelledby="earlier">
       <h3 id="earlier">Earlier work</h3>
