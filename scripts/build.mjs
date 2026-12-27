@@ -55,7 +55,7 @@ const row = p => `
 const description = 'Public dashboards on Avalanche by Ali3N. Each one answers a question with onchain data that is refreshed daily and checked before it is published.';
 const ld = {
   '@context': 'https://schema.org', '@type': 'ProfilePage', url: SITE,
-  mainEntity: { '@type': 'Person', name: 'Ali3N', url: SITE, jobTitle: 'Onchain data analyst', sameAs: ['https://x.com/0x_Ali3N', 'https://github.com/Ali3N110'] },
+  mainEntity: { '@type': 'Person', name: 'Ali3N', url: SITE, jobTitle: 'Onchain data analyst', memberOf: { '@type': 'Organization', name: 'Avalanche Team1', url: 'https://www.team1.network/' }, sameAs: ['https://x.com/0x_Ali3N', 'https://github.com/Ali3N110'] },
 };
 
 const html = `<!DOCTYPE html>
@@ -100,7 +100,7 @@ const html = `<!DOCTYPE html>
   <section class="hero wrap">
     <div class="intro">
       <h1>I ask one question about Avalanche, then build the page that answers it every day</h1>
-      <p class="sub">I am Ali3N, an onchain data analyst. These are my ${data.length} public dashboards. They are free to use, refreshed daily, and their source code is public.</p>
+      <p class="sub">I am Ali3N, an onchain data analyst and a member of <a href="https://www.team1.network/">Team1</a>, the global Avalanche community. These are my ${data.length} public dashboards. They are free to use, refreshed daily, and their source code is public.</p>
       <p class="actions"><a class="btn" href="#work">See the dashboards</a><a class="btn quiet" href="https://x.com/0x_Ali3N">Follow on X</a></p>
     </div>
     <figure id="l1">
@@ -159,7 +159,7 @@ const html = `<!DOCTYPE html>
   </section>
 </main>
 <footer class="wrap">
-  <p>Independent work. Not affiliated with Ava Labs, the Avalanche Foundation or the protocols covered. Nothing here is financial advice.</p>
+  <p>The dashboards are my own work and do not speak for Team1, Ava Labs, the Avalanche Foundation or the protocols covered. Nothing here is financial advice.</p>
 </footer>
 </body>
 </html>
