@@ -38,7 +38,7 @@ const card = p => `
             <p class="detail" data-f="detail">${esc(p.a.detail)}</p>
           </div>
           <p class="about">${esc(p.about)}</p>
-          <p class="meta"><a href="/${p.repo}/" aria-label="Open ${esc(p.name)}">Open dashboard</a><a href="${code(p)}" aria-label="Source code of ${esc(p.name)}">Source code</a><span>Data through <span data-f="through">${day(p.a.through)}</span></span></p>
+          <p class="meta"><a href="/${p.repo}/" aria-label="Open dashboard: ${esc(p.name)}">Open dashboard</a><a href="${code(p)}" aria-label="Source code: ${esc(p.name)}">Source code</a><span>Data through <span data-f="through">${day(p.a.through)}</span></span></p>
         </div>
       </article>`;
 
