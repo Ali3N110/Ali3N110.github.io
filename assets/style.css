@@ -36,7 +36,7 @@ p { text-wrap: pretty; }
 .top nav a:hover { color: var(--accent); }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; padding-block: 40px 96px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; padding-block: 40px 72px; }
 h1 { font-size: clamp(34px, 4.3vw, 54px); line-height: 1.08; letter-spacing: -.02em; }
 .sub { font-size: 19px; color: var(--second); margin-top: 24px; max-width: 32em; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -64,6 +64,11 @@ i.none { background: var(--none); }
 .src a { color: var(--p-text); }
 .src a:hover { color: #ff7a78; }
 
+/* Track record */
+.facts dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; border-block: 1px solid var(--line); padding-block: 32px; margin: 0 0 96px; }
+.facts dt { font-size: 30px; line-height: 1.2; letter-spacing: -.01em; margin: 0; }
+.facts dd { margin-top: 8px; }
+
 /* Work */
 h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.15; letter-spacing: -.015em; }
 .work { padding-bottom: 104px; }
@@ -89,6 +94,23 @@ h4 a { text-decoration: none; }
 .lead .body { padding-top: 0; }
 .lead h4 { font-size: 30px; line-height: 1.18; }
 .lead .answer { font-size: 22px; }
+
+/* Earlier work and experience */
+.earlier { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 72px; margin-top: 72px; border-top: 1px solid var(--line); padding-top: 16px; }
+.earlier h3 { font-size: 20px; }
+.earlier p { font-size: 19px; }
+.earlier ul { list-style: none; padding: 0; margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 16px; }
+.experience { border-top: 1px solid var(--line); padding-block: 88px; }
+.experience .split { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+.roles { list-style: none; padding: 0; margin-top: 32px; }
+.roles li { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 4px 24px; padding-block: 20px; border-top: 1px solid var(--line); }
+.roles li:last-child { padding-bottom: 0; }
+.when { color: var(--muted); font-size: 16px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.roles h3 { font-size: 19px; line-height: 1.35; }
+.roles h3 + p { color: var(--second); font-size: 16px; margin-top: 4px; }
+.lists h3 { font-size: 17px; margin-top: 28px; }
+.lists h3:first-child { margin-top: 8px; }
+.lists p { color: var(--second); font-size: 16px; margin-top: 4px; }
 
 /* Method */
 .method { background: var(--raised); border-block: 1px solid var(--line); padding-block: 88px; }
@@ -118,7 +140,9 @@ footer { border-top: 1px solid var(--line); padding-block: 24px 48px; font-size:
 
 @media (max-width: 1000px) {
   .hero, .split { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .hero { padding-block: 24px 72px; }
+  .hero { padding-block: 24px 56px; }
+  .facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 72px; }
+  .experience .split { grid-template-columns: minmax(0, 1fr); }
   .intro { max-width: 640px; }
 }
 @media (max-width: 900px) {
@@ -127,7 +151,7 @@ footer { border-top: 1px solid var(--line); padding-block: 24px 48px; font-size:
 @media (max-width: 720px) {
   .wrap { width: min(1200px, 100% - 32px); }
   .top { height: 64px; }
-  .top nav { gap: 16px; font-size: 15px; }
+  .top nav { gap: 14px; font-size: 15px; }
   .sub, .contact > p { font-size: 17px; }
   #l1 { padding: 20px; }
   #l1 .big { font-size: 32px; }
@@ -137,7 +161,13 @@ footer { border-top: 1px solid var(--line); padding-block: 24px 48px; font-size:
   .lead h4 { font-size: 25px; }
   .lead .answer { font-size: 19px; }
   .work { padding-bottom: 72px; }
-  .method { padding-block: 56px; }
+  .method, .experience { padding-block: 56px; }
+  .facts dl { gap: 24px 20px; padding-block: 24px; margin-bottom: 56px; }
+  .facts dt { font-size: 23px; }
+  .facts dd { font-size: 15px; }
+  .earlier, .roles li { grid-template-columns: minmax(0, 1fr); }
+  .earlier { margin-top: 56px; }
+  .earlier p { font-size: 17px; }
   .contact { padding-block: 64px 48px; }
   .at { display: none; }
   table { font-size: 14px; }

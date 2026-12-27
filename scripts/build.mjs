@@ -3,6 +3,7 @@
 // Any missing file or field stops the build, so the page is never written with a hole in it.
 import { writeFileSync, existsSync } from 'node:fs';
 import { GROUPS, PROJECTS, lastRun, l1States, day, stamp } from '../assets/projects.js';
+import { FACTS, ROLES, LISTS, DUNE } from '../assets/profile.js';
 
 const SITE = 'https://ali3n110.github.io/';
 const ROOT = new URL('../', import.meta.url);
@@ -52,10 +53,11 @@ const group = g => `
 const row = p => `
           <tr id="run-${p.repo}" data-state="${p.run.ok ? 'ok' : 'warn'}"><th scope="row"><a href="/${p.repo}/">${esc(p.name)}</a></th><td data-f="through">${day(p.a.through)}</td><td class="at" data-f="at">${stamp(p.run.at)}</td><td class="result"><span data-f="result">${p.run.ok ? 'Passed' : 'Showing last good data'}</span></td></tr>`;
 
-const description = 'Public dashboards on Avalanche by Ali3N. Each one answers a question with onchain data that is refreshed daily and checked before it is published.';
+const title = 'Ali3N: onchain data analyst, Avalanche and DeFi';
+const description = 'Onchain data analyst with 5+ years in DeFi and hundreds of dashboards shipped. Ranked #1 among Avalanche ambassadors in Flipside\'s analyst program.';
 const ld = {
   '@context': 'https://schema.org', '@type': 'ProfilePage', url: SITE,
-  mainEntity: { '@type': 'Person', name: 'Ali3N', url: SITE, jobTitle: 'Onchain data analyst', memberOf: { '@type': 'Organization', name: 'Avalanche Team1', url: 'https://www.team1.network/' }, sameAs: ['https://x.com/0x_Ali3N', 'https://github.com/Ali3N110'] },
+  mainEntity: { '@type': 'Person', name: 'Ali3N', url: SITE, jobTitle: 'Onchain data analyst', memberOf: { '@type': 'Organization', name: 'Avalanche Team1', url: 'https://www.team1.network/' }, sameAs: ['https://x.com/0x_Ali3N', 'https://github.com/Ali3N110', DUNE.url] },
 };
 
 const html = `<!DOCTYPE html>
@@ -63,20 +65,20 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ali3N: Avalanche data dashboards</title>
-<meta name="description" content="${description}">
+<title>${title}</title>
+<meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE}">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7f4f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0d10" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}">
-<meta property="og:title" content="Ali3N: Avalanche data dashboards">
-<meta property="og:description" content="${description}">
-<meta property="og:image" content="${SITE}assets/og.png?v=1">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${SITE}assets/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ali3N, Avalanche data dashboards">
+<meta property="og:image:alt" content="Ali3N, onchain data analyst for Avalanche and DeFi">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@0x_Ali3N">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -87,11 +89,12 @@ const html = `<!DOCTYPE html>
 </head>
 <body>
 <!-- Written by scripts/build.mjs. Edit assets/projects.js or the script, not this file. -->
-<a class="skip" href="#work">Skip to the dashboards</a>
+<a class="skip" href="#work">Skip to the work</a>
 <header class="top wrap">
   <a class="logo" href="/">Ali3N</a>
   <nav aria-label="Main">
-    <a href="#work">Dashboards</a>
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
     <a href="#method">Method</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -99,9 +102,9 @@ const html = `<!DOCTYPE html>
 <main>
   <section class="hero wrap">
     <div class="intro">
-      <h1>I ask one question about Avalanche, then build the page that answers it every day</h1>
-      <p class="sub">I am Ali3N, an onchain data analyst and a member of <a href="https://www.team1.network/">Team1</a>, the global Avalanche community. These are my ${data.length} public dashboards. They are free to use, refreshed daily, and their source code is public.</p>
-      <p class="actions"><a class="btn" href="#work">See the dashboards</a><a class="btn quiet" href="https://x.com/0x_Ali3N">Follow on X</a></p>
+      <h1>I turn onchain data into answers that protocol teams can act on</h1>
+      <p class="sub">I am Ali3N, an onchain data analyst with more than five years in DeFi and hundreds of dashboards behind me. I currently work with <a href="https://www.team1.network/">Team1</a>, the global Avalanche community, as an ecosystem analyst.</p>
+      <p class="actions"><a class="btn" href="#work">See recent work</a><a class="btn quiet" href="https://x.com/0x_Ali3N">Follow on X</a></p>
     </div>
     <figure id="l1">
       <figcaption>
@@ -114,11 +117,37 @@ const html = `<!DOCTYPE html>
     </figure>
   </section>
 
+  <section class="facts wrap" aria-label="Track record">
+    <dl>${FACTS.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+  </section>
+
   <section class="work wrap" id="work">
     <div class="head">
-      <h2>${data.length} questions, answered daily</h2>
-      <p>The answers below are read from each dashboard when you open this page. The screenshots are from 27 December 2026, so their numbers can be older.</p>
+      <h2>Recent work, running live</h2>
+      <p>A selection of my newest dashboards. Each one answers one question, runs on its own data pipeline and is refreshed daily. The answers are read live. The screenshots are from 27 December 2026.</p>
     </div>${GROUPS.map(group).join('')}
+    <section class="earlier" aria-labelledby="earlier">
+      <h3 id="earlier">Earlier work</h3>
+      <div>
+        <p>Most of my dashboards were built on Flipside and went offline when the platform shut down. My <a href="${DUNE.url}">Dune profile</a> still holds ${DUNE.dashboards} dashboards and ${DUNE.queries} queries that anyone can open.</p>
+        <ul>${DUNE.picks.map(([n, u]) => `<li><a href="${u}">${esc(n)}</a></li>`).join('')}</ul>
+      </div>
+    </section>
+  </section>
+
+  <section class="experience" id="experience">
+    <div class="wrap split">
+      <div>
+        <h2>Experience</h2>
+        <ol class="roles">${ROLES.map(r => `
+          <li><p class="when">${esc(r.when)}</p><div><h3>${esc(r.role)}, ${esc(r.org)}</h3><p>${esc(r.what)}</p></div></li>`).join('')}
+        </ol>
+      </div>
+      <div class="lists">${LISTS.map(([h, xs]) => `
+        <h3>${esc(h)}</h3>
+        <p>${xs.map(esc).join(', ')}</p>`).join('')}
+      </div>
+    </div>
   </section>
 
   <section class="method" id="method">
@@ -138,7 +167,7 @@ const html = `<!DOCTYPE html>
         <p class="stack">Built with Python, GitHub Actions and static pages. No backend and no keys in the browser. You can read <a href="https://github.com/Ali3N110/avalanche-monitor/blob/main/data/validation.json">the check results</a> behind Avalanche Monitor as an example.</p>
       </div>
       <div class="runs">
-        <h3>Last run of each dashboard</h3>
+        <h3>Last run of the live dashboards</h3>
         <table>
           <thead><tr><th scope="col">Dashboard</th><th scope="col">Data through</th><th scope="col" class="at">Published, UTC</th><th scope="col">Checks</th></tr></thead>
           <tbody>${data.map(row).join('')}
@@ -153,6 +182,7 @@ const html = `<!DOCTYPE html>
     <p>Send it to me on X. The same goes for corrections: if a number looks wrong, tell me which one.</p>
     <ul>
       <li><a href="https://x.com/0x_Ali3N"><span>X</span>@0x_Ali3N</a></li>
+      <li><a href="${DUNE.url}"><span>Dune</span>alik110</a></li>
       <li><a href="https://github.com/Ali3N110"><span>GitHub</span>Ali3N110</a></li>
       <li><a href="https://hobrista.com"><span>Website</span>hobrista.com</a></li>
     </ul>
