@@ -191,7 +191,6 @@ const html = `<!DOCTYPE html>
       <li><a href="https://x.com/0x_Ali3N"><span>X</span>@0x_Ali3N</a></li>
       <li><a href="${DUNE.url}"><span>Dune</span>alik110</a></li>
       <li><a href="https://github.com/Ali3N110"><span>GitHub</span>Ali3N110</a></li>
-      <li><a href="https://hobrista.com"><span>Website</span>hobrista.com</a></li>
     </ul>
   </section>
 </main>
